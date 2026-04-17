@@ -1,0 +1,123 @@
+<mxfile host="app.diagrams.net" modified="2026-04-16T00:00:00.000Z" agent="Claude" version="24.0.0">
+  <diagram id="platform-arch" name="Platform Architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Platform Architecture" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="300" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend-box" value="" style="rounded=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#CCCCCC;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="780" y="20" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-mvp" value="" style="rounded=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="790" y="30" width="20" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-mvp-text" value="MVP" style="text;html=1;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry x="815" y="27" width="40" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-future" value="" style="rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#999999;strokeWidth=1;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="790" y="52" width="20" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-future-text" value="Future" style="text;html=1;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry x="815" y="49" width="50" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- INTENT -->
+        <mxCell id="intent" value="&lt;b&gt;INTENT&lt;/b&gt;&lt;br&gt;Strategic Identity&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#666&quot;&gt;Who we are, what we stand for&lt;/font&gt;" style="html=1;rounded=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="80" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS -->
+        <mxCell id="process" value="&lt;b&gt;PROCESS&lt;/b&gt;&lt;br&gt;Operational Design&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#666&quot;&gt;Prescriptive + Descriptive + Gap&lt;/font&gt;" style="html=1;rounded=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="230" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ACTIVITY -->
+        <mxCell id="activity" value="&lt;b&gt;ACTIVITY&lt;/b&gt;&lt;br&gt;Data Foundation&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#666&quot;&gt;AI-Native Data Products (6 modules)&lt;/font&gt;" style="html=1;rounded=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="380" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- WORKING MEMORY -->
+        <mxCell id="working-memory" value="&lt;b&gt;WORKING MEMORY&lt;/b&gt;&lt;br&gt;Performance Tier&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#666&quot;&gt;Ephemeral, task-scoped&lt;/font&gt;" style="html=1;rounded=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="530" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- COLLABORATION (parallel) -->
+        <mxCell id="collab" value="&lt;b&gt;COLLABORATION&lt;/b&gt;&lt;br&gt;Organic Evolution&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#666&quot;&gt;Who is working on what&lt;/font&gt;" style="html=1;rounded=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="180" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Top-down arrows -->
+        <mxCell id="arrow-intent-process" value="shapes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6C8EBF;strokeWidth=2;fontSize=10;fontColor=#666;" edge="1" parent="1" source="intent" target="process">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-process-activity" value="reflected in" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6C8EBF;strokeWidth=2;fontSize=10;fontColor=#666;" edge="1" parent="1" source="process" target="activity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-activity-wm" value="consolidation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6C8EBF;strokeWidth=2;fontSize=10;fontColor=#666;" edge="1" parent="1" source="activity" target="working-memory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Bottom-up feedback arrow -->
+        <mxCell id="arrow-feedback" value="feedback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E6994D;strokeWidth=1;dashed=1;dashPattern=6 3;fontSize=10;fontColor=#E6994D;entryX=0;entryY=0.5;exitX=0;exitY=0.5;" edge="1" parent="1" source="activity" target="intent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="415" />
+              <mxPoint x="160" y="115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Collaboration lateral arrows -->
+        <mxCell id="arrow-collab-intent" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6C8EBF;strokeWidth=1;dashed=1;dashPattern=4 4;endArrow=open;" edge="1" parent="1" source="collab" target="intent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="215" />
+              <mxPoint x="510" y="115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-collab-process" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6C8EBF;strokeWidth=1;dashed=1;dashPattern=4 4;endArrow=open;" edge="1" parent="1" source="collab" target="process">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-collab-activity" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6C8EBF;strokeWidth=1;dashed=1;dashPattern=4 4;endArrow=open;" edge="1" parent="1" source="collab" target="activity">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="215" />
+              <mxPoint x="510" y="415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Collab label -->
+        <mxCell id="collab-label" value="&lt;font color=&quot;#666&quot; style=&quot;font-size:9px&quot;&gt;connects across&lt;br&gt;all components&lt;/font&gt;" style="text;html=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="485" y="290" width="90" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Cascade label -->
+        <mxCell id="cascade-label" value="&lt;font color=&quot;#6C8EBF&quot; style=&quot;font-size:10px&quot;&gt;&lt;b&gt;VERTICAL CASCADE&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="240" y="60" width="160" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="parallel-label" value="&lt;font color=&quot;#6C8EBF&quot; style=&quot;font-size:10px&quot;&gt;&lt;b&gt;PARALLEL LAYER&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="565" y="160" width="160" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- FUTURE: Inter-enterprise -->
+        <mxCell id="inter-enterprise" value="&lt;b&gt;Inter-Enterprise&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#999&quot;&gt;Federation protocol&lt;/font&gt;" style="html=1;rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#999999;strokeWidth=1;dashed=1;dashPattern=8 4;fontSize=11;fontColor=#999;" vertex="1" parent="1">
+          <mxGeometry x="560" y="380" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- FUTURE: Cognitive Memory -->
+        <mxCell id="cognitive" value="&lt;b&gt;Memory as Cognition&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#999&quot;&gt;Memory shapes agent priors&lt;/font&gt;" style="html=1;rounded=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#999999;strokeWidth=1;dashed=1;dashPattern=8 4;fontSize=11;fontColor=#999;" vertex="1" parent="1">
+          <mxGeometry x="560" y="450" width="200" height="50" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
