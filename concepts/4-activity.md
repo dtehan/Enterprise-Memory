@@ -27,20 +27,6 @@ Every AI-Native Data Product implements six integrated modules:
 
 ---
 
-## How Activity Replaces Interaction
-
-The previous framework included an "Interaction" layer that stored distilled insights and contextual snapshots from customer, project, support, and sales interactions. Activity takes a fundamentally different approach: instead of storing distilled conclusions as standalone memories, it captures operational data in self-describing data products that agents and humans can query directly.
-
-| Former Interaction Category | Now Lives In | How It Works |
-|----------------------------|-------------|--------------|
-| **Customer insights** | Customer data product (Domain + Memory modules) | Customer preferences, communication style, and relationship history are captured as entity-level data in Domain and as agent-learned strategies in Memory |
-| **Project learnings** | Project data product (Memory + Observability modules) | Lessons learned and estimation accuracy tracked through agent interactions and outcome monitoring |
-| **Support patterns** | Service data product (Observability + Domain modules) | Issue patterns and resolution effectiveness tracked through events in Observability, with structured data in Domain |
-| **Sales/Commercial intelligence** | Sales data product (Domain + Prediction modules) | Deal patterns and pricing sensitivity captured in Domain entities and as features in Prediction |
-
-This approach eliminates the staleness problem that plagued distilled insights. Instead of relying on a memory that says "Acme Corp prefers async communication" (which may be outdated), an agent queries the customer data product directly to understand the current state of the relationship.
-
----
 
 ## Bottom-Up Feedback Preserved
 

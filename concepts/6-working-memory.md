@@ -41,7 +41,7 @@ TIER 1 — Hot / Ephemeral (Working Memory)
                                v
 TIER 2 — Warm / Activity (Outcome Capture)
 +----------------------------------------------------------+
-|  Domain-scoped AI-Native Data Products                   |
+|  Domain-scoped AI-Native / Agent Data Products           |
 |  The existing Activity layer                             |
 |                                                          |
 |  Holds:                                                  |
