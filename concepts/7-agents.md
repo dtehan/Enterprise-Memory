@@ -149,6 +149,14 @@ The adversarial and anomaly detection agent. It monitors write-path signals (age
 
 A structured multi-agent team convened when a cross-enterprise memory dispute is raised. Each member brings a distinct lens (Intent, Process, Activity, Partnership). The orchestrating agent synthesizes them into a resolution proposal for human decision. The team is convened on demand and dissolves when the dispute reaches resolution.
 
+### Retrieval
+
+A read-only specialist that materialises memory context for Execution and Collaboration Detection agents on demand. It executes a three-stage pipeline -- hard authorization shapes the search space, the user-context graph (see [agent-data-products](8-agent-data-products.md)) re-ranks within that space, and soft policy filters at the end. It supports two profiles: **task-relevance** (deep + narrow in the role's home territory) for Execution agents, and **collaboration-detection** (shallow + wide) for the Collaboration Detection specialist. Because the retrieval agent holds no write authority, it raises no governance concerns of its own; access decisions remain with the platform's authorization layer.
+
+### User-Context Graph Builder
+
+A maintenance specialist that observes Observability data across agents and emits the role-keyed user-context graph. It is conceptually adjacent to Pattern Surfacing -- both are emergent observers running over Observability -- but its output is not a memory candidate. It maintains a derived agent data product about *where roles work*, refreshed as Observability accumulates and decayed as role-membership changes. Right-to-forget is honoured at the role-membership layer: removing an individual removes their contribution to a row's weight without disturbing the row itself.
+
 ---
 
 ## Comparison Table

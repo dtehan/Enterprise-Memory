@@ -156,3 +156,15 @@ The full architecture defines Class 5 Pattern Surfacing Agents (tacit, cultural,
 2. **Human observation** -- Humans can create memories directly with `provenance: human_authored`. Process workarounds, cultural norms, and failure patterns can be captured manually until automated detection is viable.
 
 **When to add:** When Activity data products have accumulated 6+ months of operational data and consolidation agents are producing a steady stream of observations. The signal-to-noise ratio in Activity needs to be high enough that pattern surfacing agents produce candidates worth reviewing rather than noise.
+
+---
+
+## Retrieval in MVP
+
+The full architecture defines a Retrieval specialist that materialises memory context for Execution and Collaboration Detection agents through a three-stage pipeline shaped by a role-keyed user-context graph (see [future-retrieval.md](./future-retrieval.md) and [future-user-context-graph.md](../agent-data-products/future-user-context-graph.md)). This is deferred from MVP.
+
+**Why deferred:** With low memory volume and a small agent population, uniform-depth retrieval over Activity Semantic and Search modules is sufficient. The user-context graph only earns its complexity when retrieval at uniform depth becomes too slow or too noisy.
+
+**What MVP does instead:** Execution agents read Activity directly via Semantic and Search modules within their registered authorization. Hard authorization is enforced at the platform level. There is no graph-based re-ranking and no soft policy layer.
+
+**When to add:** When retrieval latency or relevance becomes a measurable problem -- typically when memory volume per Activity data product crosses the threshold where uniform retrieval starts returning too many low-relevance results, or when Collaboration Detection signal degrades because relevance ranking does not distinguish home territory from adjacent territory. Retrieval and the user-context graph are co-dependent and should be built together.

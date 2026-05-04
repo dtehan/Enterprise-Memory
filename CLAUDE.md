@@ -65,7 +65,7 @@ Three core agent classes with strict read/write authority boundaries:
 - **Consolidation** — domain-specialist; promotes task context into Activity
 - **Alignment** — compares Activity against Process; writes Process gap records (with escalation mode for Intent review requests)
 
-Specialist roles (conceptual, built as needed): Escalation, Pattern Surfacing, Collaboration Detection, Memory Modification, Memory Curation, Memory Integrity, Dispute Resolution Team.
+Specialist roles (conceptual, built as needed): Escalation, Pattern Surfacing, Collaboration Detection, Memory Modification, Memory Curation, Memory Integrity, Dispute Resolution Team, Retrieval, User-Context Graph Builder.
 
 Authority is governed by the **intersection rule**: a sub-agent's effective write authority is the intersection of its own registered authority and its orchestrator's authority — never additive.
 

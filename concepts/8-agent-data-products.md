@@ -102,6 +102,57 @@ The trust calibration informs the consuming agent's weighting of the memory rela
 
 ---
 
+## Cross-Cutting Agent Data: The User-Context Graph
+
+The agent data products described above are keyed by agent -- one product per agent, capturing what that specific agent is, has done, and has learned. There is a second kind of agent data product that cuts across agents and is keyed by **role** rather than by agent: the **user-context graph**.
+
+The user-context graph captures, per role, where that role's work tends to land in memory -- which Activity data products its tasks consolidate from, which Process domains it raises gaps in, which Collaboration memories it touches. It is inside-out in the same sense as the per-agent products: agentic reality, written by aggregating across agent Observability, not fed in from a source system. But its purpose is different. Per-agent products tell us *who an agent is*; the user-context graph tells us *where a role typically operates* -- and that information shapes retrieval.
+
+### Why a Graph
+
+Without it, retrieval treats every user identically -- searching the entire memory space at uniform depth. That is unbiased but expensive and noisy: a finance role gets the same surface treatment of finance memory as a marketing role does, with no recognition that one is the role's home territory and the other is not.
+
+With it, retrieval can go **deep and narrow** in a role's home territory and **wide and shallow** elsewhere. The graph is what makes that decision possible: it tells the retrieval agent which scopes count as "deep" for this role, and which count as "shallow."
+
+### Role-Based, with Role-of-One as a Special Case
+
+The graph is keyed by role, not by individual. Role gives a stable default that survives staff turnover and reduces sparsity for new hires. The individual-as-role-of-one case (a role with one member) is supported by the same mechanism -- the role abstraction subsumes both, with no separate per-individual code path. Right-to-forget operates at the role-membership layer rather than at the graph itself: removing an individual removes their contribution to the role's signal without disturbing the role's structure.
+
+### Emergent, Not Assigned
+
+The graph is built bottom-up from Observability data -- where do consolidations originate when a role initiated them, which gaps does it raise, which scopes does it touch repeatedly. It is never assigned by an administrator. This is consistent with the platform's broader pattern (gaps, tacit knowledge, cultural patterns are all emergent) and avoids the staleness of org-chart-derived role descriptions.
+
+### Two Retrieval Profiles
+
+A role's graph is read with two distinct profiles, named explicitly so that one does not silently override the other:
+
+- **Task-relevance profile** (deep + narrow): for an Execution agent doing the role's work, the graph shapes retrieval toward the role's home territory.
+- **Collaboration-detection profile** (shallow + wide): for the Collaboration Detection specialist, the graph is read inverted -- shallow in the home territory, wide across adjacent and distant territory -- so that cross-domain coordination opportunities continue to surface.
+
+If only the task-relevance profile existed, the platform would entrench silos. Naming both as first-class profiles preserves Collaboration's signal.
+
+### Three-Stage Retrieval Pipeline
+
+The graph participates in retrieval as the second of three stages:
+
+```
+1. Hard authorization shapes the search space     (cannot see -> not retrieved)
+2. The user-context graph re-ranks within space   (relevance + depth/breadth)
+3. Soft policy filters at the end                 (downrank, not exclude)
+```
+
+Hard authorization comes first because retrieving forbidden content just to filter it is wasteful and a leak risk. The graph is a relevance and performance mechanism, not an access control mechanism. Soft policy ("this role does not usually need this, but is permitted to see it") applies post-rank so it does not prune by accident.
+
+### Performance Argument
+
+Beyond relevance, the graph is a performance mechanism: it pre-computes "where to look" so retrieval does not scan the whole memory space on every query. Latency-bounded retrieval at enterprise memory scale is hard without some form of locality hint, and an emergent role-keyed graph is a natural source of one.
+
+### Governance
+
+The graph contains identity-tagged behavioural data, so it inherits the constraints of the entity-memory module: right-to-forget operates at the role-membership layer. Like memory strength, the graph requires decay -- people switch roles, and stale graphs would over-narrow retrieval indefinitely. Graph maintenance is a curation responsibility: refresh on observed role-membership change, decay weights that are not reinforced by recent Observability.
+
+---
+
 ## Relationship to the Agent Registry
 
 The agent registry is a lightweight index -- a pointer to each agent's data product with the minimum fields needed for discovery and authority enforcement. The agent data product is where the substance lives.

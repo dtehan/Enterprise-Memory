@@ -37,6 +37,8 @@ Each future capability has a **trigger condition** — the operational reality t
 | **Agent Data Products** | Memory: numeric confidence and decay | Memory volume outgrows count + flag + TTL model | [future-memory.md](agent-data-products/future-memory.md) |
 | **Agent Data Products** | Performance Profile + trust calibration | Cross-agent trust weighting needed | [future-performance-profile.md](agent-data-products/future-performance-profile.md) |
 | **Agent Data Products** | Full Eval Store (suites, cases, deployment gating) | Eval infrastructure matures beyond pass/fail | [future-eval-store.md](agent-data-products/future-eval-store.md) |
+| **Agent Data Products** | User-context graph (role-keyed) | Uniform retrieval too slow or noisy at scale | [future-user-context-graph.md](agent-data-products/future-user-context-graph.md) |
+| **Agent Architecture** | Retrieval specialist + graph builder | Co-dependent with user-context graph | [future-retrieval.md](agent-architecture/future-retrieval.md) |
 | **Governance** | Three-tier automation model | Human review volume exceeds capacity | [future-automation-tiers.md](governance/future-automation-tiers.md) |
 | **Governance** | Graceful degradation | Tier 3 queue backs up during org change | [future-graceful-degradation.md](governance/future-graceful-degradation.md) |
 | **Memory Strength** | Numeric confidence, decay curves, clustering | Memory volume justifies the math | [future-confidence-model.md](memory-strength/future-confidence-model.md) |
@@ -54,8 +56,9 @@ Each future capability has a **trigger condition** — the operational reality t
 5. **Governance agents** (Integrity, Curation, Modification) — safety net for automated governance
 6. **Escalation as dedicated class** — when cross-domain gap patterns warrant it
 7. **Advanced agent data products** (Memory numeric confidence/decay, Performance Profile, full Eval Store)
-8. **Entity origin and population promotion** — when right-to-forget needs nuance
-9. **Security classification and boundary scoping** — when multi-tenant access control is needed
-10. **Inter-enterprise protocol** — when bilateral partnerships require shared memory
-11. **Adversarial resilience** — when agent volume and automation make behavioral monitoring critical
-12. **Graceful degradation** — when governance queue health becomes an operational concern
+8. **User-context graph + retrieval specialist** — when uniform retrieval no longer scales; built together
+9. **Entity origin and population promotion** — when right-to-forget needs nuance
+10. **Security classification and boundary scoping** — when multi-tenant access control is needed
+11. **Inter-enterprise protocol** — when bilateral partnerships require shared memory
+12. **Adversarial resilience** — when agent volume and automation make behavioral monitoring critical
+13. **Graceful degradation** — when governance queue health becomes an operational concern
